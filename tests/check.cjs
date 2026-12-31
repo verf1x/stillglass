@@ -26,6 +26,26 @@ const context = {
 };
 let now = 0;
 vm.runInNewContext(fs.readFileSync('companion/main.js', 'utf8'), context);
+assert.equal(plugin.id, 'stillglass-companion');
+assert.match(fs.readFileSync('theme.css', 'utf8'), /plugin-tasks-toolbar > label > input/);
+const overlay = new context.module.exports();
+const classes = new Set();
+const root = {
+  querySelectorAll: () => [],
+  classList: { add: name => classes.add(name) },
+  append(canvas) { assert.notEqual(canvas.parentNode, this); canvas.parentNode = this; },
+};
+context.document = { querySelector: () => root, body: { classList: { contains: () => false } } };
+Object.assign(overlay, {
+  root, canvas: {}, gl: { isContextLost: () => false }, rgbWindows: [], explorers: new Map(),
+  options: { enabled: true, follow: true }, app: { customCss: { theme: theme.name } },
+  reduce: { matches: false }, windowOpacity() {}, syncFormatting() {}, queue() {},
+});
+overlay.sync();
+assert.equal(overlay.canvas.parentNode, root);
+assert.ok(classes.has('lt-optics'));
+overlay.sync();
+delete context.document;
 // Offsets in CodeMirror are UTF-16, including for two-unit emoji.
 const fields = text => context.taskFields({
   visibleRanges: [{from: 0, to: text.length}],

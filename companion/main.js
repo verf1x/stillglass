@@ -625,6 +625,10 @@ module.exports = class Glass extends Plugin {
     if (!active || this.reduce.matches) return this.stop();
     if (!this.options.follow) this.clearLight();
     if (this.canvas && this.root === root) {
+      // A workspace refresh can detach the overlay without replacing the root.
+      if (this.gl.isContextLost()) return;
+      if (this.canvas.parentNode !== root) root.append(this.canvas);
+      root.classList.add('lt-optics');
       this.windowOpacity();
       this.syncFormatting();
       return this.queue();
