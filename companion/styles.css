@@ -1,0 +1,167 @@
+.workspace.lt-optics {
+  isolation: isolate;
+  position: relative;
+}
+.workspace.lt-optics > canvas.lt-scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+  display: block;
+}
+body:not(.is-mobile)
+  .workspace.lt-optics
+  :is(
+    .mod-sidedock .workspace-tab-container,
+    .workspace-sidedock-vault-profile,
+    .workspace-ribbon:not(.is-collapsed)
+  ) {
+  background: transparent;
+  backdrop-filter: none;
+  box-shadow: none;
+}
+
+body:not(.is-mobile)
+  .workspace.lt-optics
+  .mod-root
+  .workspace-tabs:not(.mod-stacked)
+  .workspace-tab-header-inner::after {
+  display: none;
+}
+body:not(.is-mobile)
+  .workspace.lt-optics
+  .mod-root
+  .workspace-tabs:not(.mod-stacked)
+  .workspace-tab-header-inner {
+  padding-inline: 12px 8px;
+  border-radius: 14px;
+}
+body:not(.is-mobile)
+  .workspace.lt-optics
+  .mod-root
+  .workspace-tabs:not(.mod-stacked)
+  .workspace-tab-header.is-active
+  .workspace-tab-header-inner {
+  box-shadow: none;
+  background: transparent;
+}
+body:not(.is-mobile)
+  .workspace.lt-optics
+  .mod-root
+  .workspace-tabs:not(.mod-stacked)
+  .workspace-tab-header.is-active
+  .workspace-tab-header-inner
+  :is(
+    .workspace-tab-header-inner-title,
+    .workspace-tab-header-inner-icon,
+    .workspace-tab-header-inner-close-button
+  ) {
+  color: #f3f5fa;
+}
+
+/* One black tint over the native Windows backdrop, limited to the main window. */
+body.mod-windows.lt-acrylic:not(.is-mobile) {
+  background: rgb(0 0 0 / var(--lt-backdrop-alpha, 1));
+}
+body.mod-windows.lt-acrylic:not(.is-mobile) :is(.titlebar, .app-container, .workspace),
+body.mod-windows.lt-acrylic:not(.is-mobile)
+  .workspace
+  .mod-root
+  :is(.workspace-tab-container, .workspace-leaf, .view-header, .view-content),
+body.mod-windows.lt-acrylic:not(.is-mobile)
+  .workspace
+  .mod-root
+  .workspace-leaf-content[data-type='markdown']
+  > .view-content {
+  background-color: transparent;
+}
+body:not(.is-mobile)
+  .workspace.lt-optics
+  :is(
+    .workspace-split,
+    .workspace-tab-header-container,
+    .workspace-tabs,
+    .workspace-tab-header-container-inner,
+    .workspace-ribbon,
+    .workspace-ribbon::before
+  ) {
+  background: transparent;
+}
+
+/* The popover and bottom variants have their own presentation. */
+.lt-format-toggle {
+  display: none;
+}
+body.show-view-header .workspace.lt-optics .workspace-leaf-content[data-mode="source"]:has(.markdown-source-view #editingToolbarModalBar.top)
+  > .view-header .lt-format-toggle {
+  display: inline-flex;
+  font: 550 14px var(--font-interface);
+  letter-spacing: -.03em;
+}
+body.show-view-header .workspace.lt-optics .workspace-leaf-content[data-mode="source"]:has(> .view-header .lt-format-toggle[aria-expanded="false"])
+  .markdown-source-view #editingToolbarModalBar.top {
+  display: none;
+}
+.workspace.lt-optics .view-actions .lt-format-toggle[aria-expanded="true"] {
+  color: var(--lt-ice);
+  background-color: var(--lt-tint);
+}
+.workspace.lt-optics .view-actions .lt-format-toggle:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}
+
+/* Paint only the abbreviated label. Keep the real file name in the tree. */
+@media (forced-colors: none) {
+  .nav-files-container [data-lt-short]:not([contenteditable], :has(*)) {
+    position: relative;
+    -webkit-text-fill-color: transparent;
+    text-overflow: clip;
+  }
+  .nav-files-container [data-lt-short]:not([contenteditable], :has(*))::after {
+    content: attr(data-lt-short) / '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    -webkit-text-fill-color: currentColor;
+    white-space: nowrap;
+  }
+}
+
+@media screen {
+  body:not(.is-mobile) .workspace.lt-optics {
+    & .side-dock-actions:has(> .lt-more) > .side-dock-ribbon-action:not(:has(
+      .replicate, .lucide-calendar, .insert-template-ribbon, .command-palette-ribbon,
+      .lucide-calendar-range, .lucide-git-fork
+    )) { display: none; }
+    & .side-dock-actions > .lt-more {
+      order: 10;
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      color: var(--text-muted);
+    }
+    & .side-dock-actions > :is(.is-active, [aria-pressed=true], :active, :focus-visible) {
+      color: var(--text-normal);
+      background: var(--lt-tint);
+    }
+    & .mod-root #editingToolbarModalBar.top {
+      & > .lt-more { order: 10; margin-inline-start: 9px; }
+      & > .lt-more[aria-expanded=true] { background: var(--lt-tint); }
+      &:has(> .lt-more[aria-expanded=false]):not(:has(~ .cm-editor.lt-selection))
+        > button:not(.lt-more, :has(> :is(.lucide-undo-2,.lucide-redo-2,.header-2,
+          .lucide-bold,.lucide-italic,.lucide-highlighter,.lucide-check-circle,.lucide-table))) {
+        display: none;
+      }
+    }
+  }
+  @media (forced-colors: none) and (prefers-contrast: no-preference) {
+    body.lt-writing:not(:has(.menu, .modal)) :is(.workspace-ribbon .side-dock-actions,
+      .mod-sidedock .workspace-tabs, .mod-root .view-header, .mod-root .workspace-tab-header-container-inner,
+      .mod-root #editingToolbarModalBar.top, .status-bar):not(:hover,:focus-within) {
+      opacity: .43;
+    }
+  }
+}

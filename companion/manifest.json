@@ -1,0 +1,10 @@
+{
+  "id": "stillglass-companion",
+  "name": "Stillglass Companion",
+  "version": "1.0.0",
+  "minAppVersion": "1.11.0",
+  "author": "verf1x",
+  "authorUrl": "https://github.com/verf1x",
+  "description": "Add animated glass lenses and spectral highlights to Stillglass on desktop.",
+  "isDesktopOnly": true
+}
