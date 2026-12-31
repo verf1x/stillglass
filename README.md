@@ -16,6 +16,8 @@ The preview shows the theme alone in Obsidian 1.16.2 on Windows. The merged titl
 
 Download [stillglass-companion.zip](https://github.com/verf1x/stillglass/releases/latest/download/stillglass-companion.zip) and extract the folder into `.obsidian/plugins/`. Restart Obsidian and enable Stillglass Companion under Community plugins. Disable Liquid Dispersion Glass first if you use it in the same vault.
 
+When upgrading, replace only `main.js`, `manifest.json` and `styles.css` in `.obsidian/plugins/stillglass-companion/`. Keep `data.json` to preserve your settings. Theme updates and companion updates are separate.
+
 The companion adds a moving WebGL lens to tabs, compact ribbon commands and a focus mode. While typing, the controls dim for 2.8 seconds. Move the pointer to a panel or press Escape to restore them. Turn off **Dim controls while typing** to keep them visible.
 
 With Editing Toolbar installed, select text or press **…** to show the full toolbar. **Aa** hides or shows the bar. The companion also styles task dates in Live Preview without modifying your Markdown.

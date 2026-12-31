@@ -1382,3 +1382,40 @@ body {
     to { opacity: 1; translate: 0 0; }
   }
 }
+
+/* Tasks query filter uses an input without a type attribute. */
+@media screen {
+  .plugin-tasks-toolbar > label {
+    min-width: 0;
+    color: var(--text-muted);
+  }
+  .plugin-tasks-toolbar > label > svg.lucide-filter {
+    width: 15px;
+    height: 15px;
+    pointer-events: none;
+    transform: translateX(3px);
+  }
+  .plugin-tasks-toolbar > label > input {
+    appearance: none;
+    background: transparent;
+    border: 0;
+    border-radius: 12px;
+    box-shadow: none;
+    min-width: 0;
+    padding-inline: 25px 10px;
+    color: var(--text-normal);
+    font: 400 13px var(--font-interface);
+  }
+  .plugin-tasks-toolbar > label > input::placeholder {
+    color: var(--text-muted);
+    opacity: 1;
+  }
+  .plugin-tasks-toolbar > label > input:hover {
+    background: #ffffff0d;
+  }
+  .plugin-tasks-toolbar > label > input:focus {
+    background: #ffffff12;
+    outline: 1px solid var(--text-muted);
+    outline-offset: -1px;
+  }
+}
